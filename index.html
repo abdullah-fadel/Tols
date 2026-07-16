@@ -10,30 +10,8 @@
   <main class="app">
     <header class="app__header">
       <h1>محسّن النص</h1>
-      <p class="app__subtitle">أداة إعادة صياغة للنصوص العربية تفهم النص وتحافظ على معناه</p>
+      <p class="app__subtitle">أداة إعادة صياغة للنصوص العربية تعمل بالكامل محليًا بدون إنترنت أو مفاتيح API</p>
     </header>
-
-    <section class="panel panel--settings">
-      <button id="settings-toggle" class="settings-toggle" aria-expanded="false">
-        <span id="mode-badge" class="mode-badge">الوضع المحلي (بدون مفتاح API)</span>
-        <span class="settings-toggle__label">إعدادات الذكاء الاصطناعي</span>
-      </button>
-      <div id="settings-panel" class="settings-panel" hidden>
-        <label class="panel__label" for="api-key-input">مفتاح Anthropic API (اختياري)</label>
-        <input type="password" id="api-key-input" class="text-input" placeholder="sk-ant-...">
-        <div class="settings-panel__actions">
-          <button id="save-key-btn" class="btn btn--primary">حفظ المفتاح</button>
-          <button id="clear-key-btn" class="btn btn--ghost">مسح المفتاح</button>
-        </div>
-        <p class="settings-panel__note">
-          يُستخدم المفتاح لتفعيل إعادة الصياغة الذكية عبر Claude، والتي تفهم معنى النص فعليًا وتحافظ عليه.
-          يُحفظ المفتاح في متصفحك فقط، ويُرسل مباشرة إلى واجهة Anthropic البرمجية دون المرور بأي خادم آخر.
-          يمكنك الحصول على مفتاح من
-          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">console.anthropic.com</a>.
-          بدون مفتاح، تعمل الأداة بوضع محلي يعتمد على استبدال الكلمات بمرادفاتها.
-        </p>
-      </div>
-    </section>
 
     <section class="panel">
       <label class="panel__label" for="input-text">النص الأصلي</label>
@@ -42,8 +20,8 @@
       <div class="controls">
         <div class="intensity">
           <label for="intensity-range">درجة إعادة الصياغة</label>
-          <input type="range" id="intensity-range" min="10" max="100" step="5" value="60">
-          <span id="intensity-value" class="intensity__value">60%</span>
+          <input type="range" id="intensity-range" min="10" max="100" step="5" value="35">
+          <span id="intensity-value" class="intensity__value">35%</span>
         </div>
         <div class="buttons">
           <button id="rephrase-btn" class="btn btn--primary">إعادة صياغة النص</button>
@@ -61,7 +39,7 @@
       <button id="copy-btn" class="btn btn--secondary" disabled>نسخ النص</button>
     </section>
 
-    <p id="app-note" class="app__note">بدون مفتاح API، تعتمد الأداة على استبدال الكلمات بمرادفاتها من قاموس عربي محلي، وقد لا تناسب كل الكلمات سياق الجملة دائمًا. أدخل مفتاح Anthropic API أعلاه للحصول على إعادة صياغة تفهم النص فعليًا وتحافظ على معناه.</p>
+    <p id="app-note" class="app__note">تعتمد الأداة على استبدال الكلمات بمرادفاتها من قاموس عربي محلي، وقد لا يناسب المرادف المختار سياق الجملة دائمًا لأن الأداة لا تحلل قواعد اللغة بشكل كامل.</p>
   </main>
 
   <script src="data/synonyms.js"></script>

@@ -1,4 +1,12 @@
 import json
+import re
+
+TASHKEEL_RE = re.compile(r'[ً-ْٰـ]')
+
+
+def clean(word):
+    return TASHKEEL_RE.sub('', word)
+
 
 with open("synonyms.json", encoding="utf-8") as f:
     data = json.load(f)
@@ -11,9 +19,10 @@ for nw, posmap in data.items():
     merged = []
     for pos, words in posmap.items():
         for w in words:
-            if w not in seen:
-                seen.add(w)
-                merged.append(w)
+            cw = clean(w)
+            if cw and cw != nw and cw not in seen:
+                seen.add(cw)
+                merged.append(cw)
     merged.sort()
     if merged:
         out[nw] = merged
