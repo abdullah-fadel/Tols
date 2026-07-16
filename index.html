@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محسّن النص - إعادة صياغة عربية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>محسّن النص</h1>
+      <p class="app__subtitle">أداة إعادة صياغة للنصوص العربية باستخدام قاموس مرادفات (Arabic WordNet)</p>
+    </header>
+
+    <section class="panel">
+      <label class="panel__label" for="input-text">النص الأصلي</label>
+      <textarea id="input-text" class="textarea" placeholder="الصق أو اكتب النص المراد تحسينه هنا..." rows="8"></textarea>
+
+      <div class="controls">
+        <div class="intensity">
+          <label for="intensity-range">درجة إعادة الصياغة</label>
+          <input type="range" id="intensity-range" min="10" max="100" step="5" value="60">
+          <span id="intensity-value" class="intensity__value">60%</span>
+        </div>
+        <div class="buttons">
+          <button id="rephrase-btn" class="btn btn--primary">إعادة صياغة النص</button>
+          <button id="regenerate-btn" class="btn btn--ghost" disabled>توليد نسخة أخرى</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__label-row">
+        <label class="panel__label" for="output-text">النتيجة</label>
+        <span id="changed-count" class="changed-count"></span>
+      </div>
+      <textarea id="output-text" class="textarea" placeholder="ستظهر النتيجة هنا بعد الضغط على زر إعادة الصياغة..." rows="8" readonly></textarea>
+      <button id="copy-btn" class="btn btn--secondary" disabled>نسخ النص</button>
+    </section>
+
+    <p class="app__note">تعتمد الأداة على استبدال الكلمات بمرادفاتها من قاموس مرادفات عربي، وقد لا تناسب كل الكلمات سياق الجملة دائمًا لأن الأداة لا تحلل قواعد اللغة بشكل كامل.</p>
+  </main>
+
+  <script src="data/synonyms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
