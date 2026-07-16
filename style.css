@@ -184,3 +184,80 @@ body {
   font-size: 0.85rem;
   line-height: 1.6;
 }
+
+.panel--settings {
+  padding: 0;
+  overflow: hidden;
+}
+
+.settings-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.settings-toggle:hover {
+  background: var(--bg);
+}
+
+.mode-badge {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--muted);
+}
+
+.mode-badge.mode-badge--ai {
+  background: var(--success);
+  color: #fff;
+}
+
+.settings-panel {
+  padding: 16px 18px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.text-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  direction: ltr;
+  text-align: right;
+}
+
+.text-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.settings-panel__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.settings-panel__note {
+  margin: 14px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.settings-panel__note a {
+  color: var(--accent);
+}
